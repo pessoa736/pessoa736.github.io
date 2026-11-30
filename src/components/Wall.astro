@@ -313,7 +313,20 @@ const yearOf = (p: Picture) => String(whenOf(p)?.year ?? "sem-data");
   .wall.rows { columns: auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem; }
   .wall.rows li { flex: var(--r) 1 calc(var(--r) * 14rem); min-width: 0; margin-bottom: 0; }
   .wall.rows::after { content: ""; flex: 9999 1 0; }
-  @media (max-width: 520px) { .wall.rows li { flex-basis: 100%; } }
+  /* phones: at least 3 per row (2 on very narrow screens). Row height is a share of the
+     screen width, so the count follows the width instead of a fixed rem size */
+  @media (max-width: 520px) {
+    .wall { columns: 3; column-gap: 0.5rem; }
+    .wall li { margin-bottom: 0.5rem; }
+    .wall.rows { columns: auto; gap: 0.5rem; }
+    /* ratio clamped to 0.7-1.1 for the basis, so a wide picture never takes a whole row */
+    .wall.rows li { flex-basis: calc(max(0.7, min(var(--r), 1.1)) * 28vw); margin-bottom: 0; }
+    .caption, .description, .from { font-size: 0.7rem; }
+  }
+  @media (max-width: 360px) {
+    .wall { columns: 2; }
+    .wall.rows li { flex-basis: calc(max(0.7, min(var(--r), 1.1)) * 44vw); }
+  }
   .frame { position: relative; display: block; border: var(--frame) solid var(--line); background: var(--void); }
   .frame.pinned { border-color: var(--accent); }
   .pin {
