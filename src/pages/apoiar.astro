@@ -1,0 +1,64 @@
+---
+// Support page. Quiet on purpose: no counter, no goal, no third-party script.
+// The options come from src/data/apoio.ts.
+import Base from "../layouts/Base.astro";
+import { opcoesApoio } from "../data/apoio";
+
+const ativas = opcoesApoio.filter((o) => o.ativo && o.href);
+---
+<Base title="apoiar" description="Como apoiar os projetos do Davi: ferramentas, sites de estudo e código aberto.">
+  <article class="apoio">
+    <header>
+      <p class="muted kicker">apoiar</p>
+      <h1>Me pague um café</h1>
+      <p>
+        Tudo o que está aqui é gratuito e vai continuar sendo: o código é aberto, os sites não têm anúncio
+        e nada fica atrás de pagamento. Eu faço entre as aulas e o trabalho. Se algum projeto te ajudou e
+        você quer ajudar a mantê-lo vivo, dá pra contribuir com o valor que quiser. Não contribuir está
+        totalmente ok.
+      </p>
+    </header>
+
+    <section>
+      <h2>sem gastar nada</h2>
+      <ul class="opcoes">
+        <li>
+          <strong>dar uma estrela ou abrir uma issue</strong>
+          <p>
+            um erro achado ou uma ideia nos <a href="https://github.com/pessoa736">repositórios</a> vale
+            tanto quanto uma doação.
+          </p>
+        </li>
+        <li>
+          <strong>mostrar para alguém</strong>
+          <p>principalmente o <a href="https://pessoa736.github.io/estudos-ect/">Estudos ECT</a>, para quem vai fazer a mesma prova.</p>
+        </li>
+      </ul>
+    </section>
+
+    {ativas.length > 0 && (
+      <section>
+        <h2>com dinheiro</h2>
+        <ul class="opcoes">
+          {ativas.map((o) => (
+            <li>
+              <a href={o.href}><strong>{o.nome}</strong></a>
+              <p>{o.descricao}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .apoio { max-width: var(--measure); }
+  .kicker { font-family: var(--font-mono); font-size: var(--step--1); }
+  header p { margin-top: 1rem; }
+  section { margin-top: 2.75rem; }
+  h2 { font-size: var(--step-1); margin-bottom: 0.9rem; }
+  .opcoes { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  .opcoes li { padding: 1rem 1.1rem; border: var(--frame) solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .opcoes p { margin-top: 0.4rem; }
+</style>
