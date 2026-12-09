@@ -263,18 +263,30 @@
   {
     "repo": "SixEyesDNS",
     "title": "SixEyesDNS",
-    "summary": "Detecção de tunelamento DNS com autoencoders, projeto da disciplina de Deep Learning.",
-    "status": "em desenvolvimento",
+    "summary": "Detecção de tunelamento DNS com autoencoders treinados só com consultas normais; projeto final de Deep Learning na UFRN.",
+    "status": "estudo",
     "area": "ia e redes",
     "stack": [
       "Python",
       "PyTorch",
-      "Gradio",
+      "JavaScript",
       "Docker"
     ],
     "featured": true,
     "notes": [
-      "aprovado na parte 1 da disciplina"
+      "o score é o erro de reconstrução: o que foge do normal aprendido é mal reconstruído",
+      "o primeiro modelo, treinado só com nomes fictícios do laboratório, recusava domínios reais como google.com; com nomes reais do ranking Tranco no treino, passou a aceitá-los",
+      "a demo roda no navegador, sem servidor: os pesos foram exportados para JavaScript puro"
+    ],
+    "links": [
+      {
+        "label": "demo",
+        "href": "https://pessoa736.github.io/SixEyesDNS/"
+      },
+      {
+        "label": "apresentação (PDF)",
+        "href": "https://github.com/pessoa736/SixEyesDNS/blob/master/doc/apresentacao.pdf"
+      }
     ]
   },
   {
